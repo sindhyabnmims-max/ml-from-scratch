@@ -13,8 +13,8 @@ def train_logistic_regression(x, y, learning_rate, epochs):
     '''
     if len(x) == 0 or len(y) == 0 or len(x) != len(y) \
     or not isinstance(learning_rate, (int, float)) \
-    or not isinstance(epochs, int) or epochs == 0 \
-    or learning_rate < 0:
+    or not isinstance(epochs, int) or epochs <= 0 \
+    or learning_rate <= 0:
         return None
     num_var = len(x[0])
     if num_var == 0 or any(len(i) != num_var for i in x):
