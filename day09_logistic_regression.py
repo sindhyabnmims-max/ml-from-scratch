@@ -24,10 +24,10 @@ def train_logistic_regression(x, y, learning_rate, epochs):
     bias = 0.0
     while epochs > 0:
         p = [0.0] * len(x)
-        z = 0.0
         grad_w = [0.0] * num_var
         grad_b = 0.0
         for i, x_val in enumerate(x):
+            z = 0.0
             for j in range(num_var):
                 z += x[i][j] * weights[j]
             z = z + bias
